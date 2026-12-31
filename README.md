@@ -7,7 +7,7 @@ Aplikasi untuk mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, me
 |Nama|Mohammad Sebtian Ghibthah|
 |NIM|202543500176|
 |Mata kuliah|Pemrograman Python|
-|Dosen|Achmad Fauzi|
+|Dosen|Achmad Fauzi M.Kom.|
 
 ## Tampilan
 
