@@ -13,15 +13,15 @@ Aplikasi untuk mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, me
 
 **Dashboard**
 
-!\[Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 
 **Halaman Transaksi**
 
-!\[Transaksi](screenshots/transaksi.png)
+![Transaksi](screenshots/transaksi.png)
 
 **Halaman Budget**
 
-!\[Budget](screenshots/budget.png)
+![Budget](screenshots/budget.png)
 
 Data pada gambar adalah data contoh dari menu "Isi data contoh".
 
@@ -39,7 +39,7 @@ Data pada gambar adalah data contoh dari menu "Isi data contoh".
 
 ```
 .
-├── app\_keuangan.py       logika program, database, dan versi terminal
+├── app_keuangan.py       logika program, database, dan versi terminal
 ├── dashboard.py          versi browser (Streamlit): dashboard dan CRUD
 ├── .streamlit/
 │   └── config.toml       warna tema untuk versi browser
@@ -48,7 +48,7 @@ Data pada gambar adalah data contoh dari menu "Isi data contoh".
 └── keuangan.db           dibuat otomatis saat program pertama kali dijalankan
 ```
 
-`dashboard.py` tidak punya logika database sendiri. Semua aturan data (cek saldo, budget, kategori) ada di class `DatabaseKeuangan` di `app\_keuangan.py`, sehingga versi terminal dan browser sama.
+`dashboard.py` tidak punya logika database sendiri. Semua aturan data (cek saldo, budget, kategori) ada di class `DatabaseKeuangan` di `app_keuangan.py`, sehingga versi terminal dan browser sama.
 
 ## Persyaratan dan instalasi
 
@@ -87,7 +87,7 @@ Browser akan terbuka di `http://localhost:8501`. Kalau tidak terbuka sendiri, bu
 **Versi terminal**
 
 ```
-python app\_keuangan.py
+python app_keuangan.py
 ```
 
 Jalankan selalu dari folder proyek. File `keuangan.db` dibuat di folder tempat perintah dijalankan, jadi data yang dicatat lewat terminal akan muncul juga di browser, selama keduanya dijalankan dari folder yang sama.
@@ -122,7 +122,7 @@ Kalau ingin langsung melihat tampilan berisi data, buka halaman Dashboard saat d
 
 ### Versi terminal
 
-Pilih menu dengan mengetik nomornya lalu Enter. Angka `0` untuk kembali atau keluar. Tanggal yang dikosongkan berarti hari ini, dan angka boleh ditulis dengan titik pemisah (`50.000`). Setiap perintah diakhiri `\[OK]` atau `\[GAGAL]` beserta alasannya.
+Pilih menu dengan mengetik nomornya lalu Enter. Angka `0` untuk kembali atau keluar. Tanggal yang dikosongkan berarti hari ini, dan angka boleh ditulis dengan titik pemisah (`50.000`). Setiap perintah diakhiri `[OK]` atau `[GAGAL]` beserta alasannya.
 
 |Menu|Isi|
 |-|-|
@@ -137,7 +137,7 @@ Pilih menu dengan mengetik nomornya lalu Enter. Angka `0` untuk kembali atau kel
 
 Laporan bulanan, tren, rekap, dan ekspor hanya ada di versi terminal. Di versi browser, riwayat transaksi bisa diunduh sebagai CSV dari tab **Daftar** di halaman Transaksi.
 
-Hasil ekspor (`transaksi.csv` dan `backup\_keuangan.json`) disimpan di folder proyek.
+Hasil ekspor (`transaksi.csv` dan `backup_keuangan.json`) disimpan di folder proyek.
 
 ## Aturan yang dipakai aplikasi
 
@@ -157,24 +157,24 @@ Hasil ekspor (`transaksi.csv` dan `backup\_keuangan.json`) disimpan di folder pr
 
 |Tabel|Kolom|Keterangan|
 |-|-|-|
-|`dompet`|id, nama, saldo\_awal, aktif|`nama` unik|
-|`transaksi`|id, tanggal, jenis, kategori, jumlah, id\_dompet, catatan, aktif|`jenis` hanya Pemasukan atau Pengeluaran, `jumlah` harus lebih dari 0, `id\_dompet` mengacu ke `dompet.id`|
+|`dompet`|id, nama, saldo_awal, aktif|`nama` unik|
+|`transaksi`|id, tanggal, jenis, kategori, jumlah, id_dompet, catatan, aktif|`jenis` hanya Pemasukan atau Pengeluaran, `jumlah` harus lebih dari 0, `id_dompet` mengacu ke `dompet.id`|
 |`budget`|id, bulan, kategori, batas|pasangan `bulan` dan `kategori` unik|
 |`tabungan`|id, nama, target, terkumpul, tenggat||
 |`hutang`|id, nama, total, cicilan, terbayar||
-|`rekap\_bulanan`|bulan, Pemasukan, Pengeluaran, Selisih, rasio\_sisa, status|dibuat dari Laporan > Simpan rekap ke tabel|
+|`rekap_bulanan`|bulan, Pemasukan, Pengeluaran, Selisih, rasio_sisa, status|dibuat dari Laporan > Simpan rekap ke tabel|
 
 ## Konsep materi kuliah yang dipakai
 
 |Konsep|Di mana|
 |-|-|
-|Fungsi, `return`, `math.ceil`|`rupiah`, `kebutuhan\_per\_bulan`, hitungan sisa cicilan|
-|Fungsi rekursif|`minta\_angka` yang memanggil dirinya lagi saat input salah, dan `loop\_menu` untuk submenu|
+|Fungsi, `return`, `math.ceil`|`rupiah`, `kebutuhan_per_bulan`, hitungan sisa cicilan|
+|Fungsi rekursif|`minta_angka` yang memanggil dirinya lagi saat input salah, dan `loop_menu` untuk submenu|
 |Exception handling|`try-except-else-finally` di tiap perintah menu terminal, dan `ValueError` pada aturan data|
 |OOP|class `DatabaseKeuangan` dan `AplikasiKeuangan`|
 |Dictionary, set, list comprehension|menu bertingkat, daftar kategori unik, dan kolom hitungan tabungan dan hutang|
 |File CSV dan JSON|ekspor transaksi dan cadangan data|
-|Pandas|`groupby`, `pivot\_table`, `pd.cut`, `read\_sql\_query`, `to\_sql`|
+|Pandas|`groupby`, `pivot_table`, `pd.cut`, `read_sql_query`, `to_sql`|
 |SQLite|`CREATE TABLE`, relasi dan constraint, UPSERT, blok `with`, `sqlite3.Row`, soft delete|
 |`os.remove`|reset database|
 
@@ -192,7 +192,7 @@ Streamlit tidak termasuk materi kuliah. Pustaka itu dipakai hanya untuk tampilan
 |Masalah|Penyebab dan solusi|
 |-|-|
 |`streamlit` tidak dikenali|Pakai `python -m streamlit run dashboard.py`. Kalau masih gagal, jalankan ulang `python -m pip install streamlit pandas` dan perhatikan ada tidaknya error di akhir.|
-|`ModuleNotFoundError: app\_keuangan`|`dashboard.py` dan `app\_keuangan.py` harus berada di folder yang sama, dan perintah dijalankan dari folder itu.|
+|`ModuleNotFoundError: app_keuangan`|`dashboard.py` dan `app_keuangan.py` harus berada di folder yang sama, dan perintah dijalankan dari folder itu.|
 |Port 8501 sudah terpakai|Jalankan `streamlit run dashboard.py --server.port 8502`.|
 |Ingin mengulang dari data kosong|Terminal: menu Pengaturan > Reset database. Atau tutup aplikasi lalu hapus file `keuangan.db`.|
 |Tampilan browser memakai font biasa|Font Plus Jakarta Sans dimuat dari internet. Tanpa koneksi, tampilan tetap berfungsi dengan font cadangan.|
